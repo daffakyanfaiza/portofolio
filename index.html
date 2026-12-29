@@ -2769,25 +2769,51 @@ const CASES=[
 </script>
 <!-- Asisten AI -->
 <style>
-#dkFab{position:fixed;left:18px;bottom:18px;z-index:9990;border:0;border-radius:999px;padding:13px 18px;background:#0f2a44;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer}
-#dkBox{position:fixed;left:18px;bottom:76px;z-index:9991;width:min(370px,calc(100vw - 36px));height:min(520px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;color:#14212e;border:1px solid #d8dee6;border-radius:16px;box-shadow:0 22px 60px rgba(0,0,0,.3);overflow:hidden;font:14px/1.5 system-ui,sans-serif}
-#dkBox.on{display:flex}
-#dkHead{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0f2a44;color:#fff;font-weight:650}
-#dkHead button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
-#dkLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.dk-m{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.dk-bot{background:#eef2f6;align-self:flex-start}.dk-user{background:#127c8a;color:#fff;align-self:flex-end}
+#dkFab{position:fixed;left:14px;bottom:12px;z-index:9990;display:flex;align-items:flex-end;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:600 13px system-ui,sans-serif}
+#dkFab .dk-bot-ico{width:72px;height:72px;filter:drop-shadow(0 8px 12px rgba(30,20,90,.3));transition:transform .2s}
+#dkFab:hover .dk-bot-ico{transform:scale(1.12) rotate(-6deg)}
+#dkTip{margin-bottom:34px;background:#fff;color:#14212e;border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.18);white-space:nowrap;animation:dkPop .5s ease 1.2s both}
+#dkBox.on~#dkFab #dkTip{display:none}
+#dkBox{position:fixed;left:18px;bottom:92px;z-index:9991;width:min(400px,calc(100vw - 36px));height:min(580px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;color:#14212e;border:1px solid #e1e0f5;border-radius:20px;box-shadow:0 22px 60px rgba(20,15,70,.3);overflow:hidden;font:14px/1.55 system-ui,sans-serif}
+#dkBox.on{display:flex;animation:dkPop .25s ease both}
+#dkHead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(120deg,#2b2170,#127c8a);color:#fff}
+#dkHead .dk-bot-ico{width:42px;height:42px}
+#dkHead div{flex:1;font-weight:700;line-height:1.25}#dkHead small{display:block;font-weight:400;opacity:.8;font-size:11.5px}
+#dkHead button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#dkLog{position:relative;flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.dk-m{flex:none;max-width:92%;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere}
+.dk-bot{background:#f3f2fb;align-self:flex-start;border-bottom-left-radius:4px}
+.dk-user{background:#127c8a;color:#fff;align-self:flex-end;border-bottom-right-radius:4px;white-space:pre-wrap}
+.dk-m p{margin:0 0 6px}.dk-m p:last-child{margin-bottom:0}
+.dk-item{background:#fff;border:1px solid #e4e2f6;border-radius:12px;padding:9px 11px;margin:7px 0}
+.dk-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.dk-links a{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;color:#fff;background:#4b3fbf;text-decoration:none}
+.dk-links a:hover{background:#127c8a}
+.dk-dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#4b3fbf;animation:dkJump 1s infinite}
+.dk-dots i:nth-child(2){animation-delay:.15s}.dk-dots i:nth-child(3){animation-delay:.3s}
 #dkChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
-#dkChips button{border:1px solid #c9d4de;background:#fff;color:#14212e;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
-#dkForm{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e8ee}
-#dkIn{flex:1;min-width:0;border:1px solid #c9d4de;border-radius:10px;padding:10px;font:inherit;color:#14212e;background:#fff}
-#dkForm button{border:0;border-radius:10px;padding:0 14px;background:#0f2a44;color:#fff;cursor:pointer}
-.dk-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}.dk-links a{border:1px solid #127c8a;border-radius:999px;padding:4px 10px;font-size:12px;color:#0f5f6a;background:#fff;text-decoration:none}
+#dkChips button{border:1px solid #cfccee;background:#fff;color:#2b2170;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#dkForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ebeaf6}
+#dkIn{flex:1;min-width:0;border:1px solid #cfccee;border-radius:12px;padding:10px;font:inherit;color:#14212e;background:#fff}
+#dkForm button{border:0;border-radius:12px;padding:0 14px;background:#2b2170;color:#fff;cursor:pointer}
 #dkNote{padding:0 12px 8px;font-size:11px;color:#6b7885}
+.dk-bot-ico{overflow:visible}
+.dk-float{animation:dkFloat 3s ease-in-out infinite}
+.dk-eye{transform-box:fill-box;transform-origin:center;animation:dkBlink 4s infinite}
+.dk-ant{transform-box:fill-box;transform-origin:bottom center;animation:dkSway 2s ease-in-out infinite}
+.dk-arm{transform-box:fill-box;transform-origin:left bottom;animation:dkWave 4s ease-in-out infinite}
+.dk-busy .dk-float{animation-duration:.7s}
+@keyframes dkFloat{50%{transform:translateY(-5px)}}
+@keyframes dkBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes dkSway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes dkWave{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-28deg)}76%,92%{transform:rotate(8deg)}}
+@keyframes dkJump{40%{transform:translateY(-6px)}}
+@keyframes dkPop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){#dkBox *,#dkFab *,#dkBox{animation:none!important}}
+@media (max-width:600px){#dkTip{display:none}#dkFab .dk-bot-ico{width:60px;height:60px}#dkBox{bottom:80px;height:min(580px,calc(100vh - 100px))}}
 </style>
-<button id="dkFab" type="button" aria-controls="dkBox">✨ Tanya AI saya</button>
 <div id="dkBox" role="dialog" aria-label="Asisten AI">
-  <div id="dkHead"><span>Tanya tentang Daffa</span><button type="button" id="dkClose" aria-label="Tutup">×</button></div>
+  <div id="dkHead"><span id="dkAva"></span><div>Tanya tentang Daffa<small>Asisten AI portofolio</small></div><button type="button" id="dkClose" aria-label="Tutup">×</button></div>
   <div id="dkLog" aria-live="polite"></div>
   <div id="dkChips">
     <button type="button">Proyek ML apa saja yang pernah Daffa kerjakan?</button>
@@ -2797,31 +2823,71 @@ const CASES=[
   <form id="dkForm"><input id="dkIn" maxlength="500" autocomplete="off" placeholder="Tulis pertanyaanmu…"><button type="submit">Kirim</button></form>
   <div id="dkNote">AI bisa keliru. Jangan bagikan data sensitif.</div>
 </div>
+<button id="dkFab" type="button" aria-controls="dkBox" aria-label="Tanya AI saya">
+  <svg class="dk-bot-ico" viewBox="0 0 80 80" aria-hidden="true">
+    <g class="dk-float">
+      <g class="dk-ant"><path d="M40 20V9" stroke="#4b3fbf" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="8" r="5" fill="#ffc24b"/></g>
+      <g class="dk-arm"><path d="M65 50q10-3 9-15" stroke="#4b3fbf" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <path d="M15 52q-8 3-7 11" stroke="#4b3fbf" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="13" y="19" width="54" height="52" rx="24" fill="#6356e0"/>
+      <rect x="20" y="29" width="40" height="27" rx="13" fill="#14123a"/>
+      <ellipse class="dk-eye" cx="31" cy="40" rx="4" ry="5.5" fill="#6ff0e0"/>
+      <ellipse class="dk-eye" cx="49" cy="40" rx="4" ry="5.5" fill="#6ff0e0"/>
+      <path d="M35 49q5 4 10 0" stroke="#6ff0e0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="61" r="3.5" fill="#ff8fb1" opacity=".8"/><circle cx="59" cy="61" r="3.5" fill="#ff8fb1" opacity=".8"/>
+    </g>
+  </svg>
+  <span id="dkTip">Halo! Tanya aku soal Daffa 👋</span>
+</button>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)}, box=$('dkBox'), log=$('dkLog'), input=$('dkIn'), history=[], busy=false;
-  function add(role,text){var d=document.createElement('div');d.className='dk-m '+(role==='user'?'dk-user':'dk-bot');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-  function addLinks(el,links){
-    if(!links||!links.length)return;
-    var row=document.createElement('div');row.className='dk-links';
-    links.forEach(function(l){
-      if(!/^https:\/\//.test(l.url))return;
-      var a=document.createElement('a');a.href=l.url;a.textContent=l.label+' ↗';a.target='_blank';a.rel='noopener';row.appendChild(a);
+  var ava=document.querySelector('#dkFab .dk-bot-ico').cloneNode(true); $('dkAva').appendChild(ava);
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  // **tebal** jadi <strong>; semua teks lewat textContent (aman dari HTML)
+  function inline(parent,text){
+    text.split(/\*\*(.+?)\*\*/g).forEach(function(part,i){
+      if(!part)return;
+      parent.appendChild(i%2?el('strong','',part):document.createTextNode(part));
     });
-    el.appendChild(row);
   }
-  add('assistant',"Halo! Saya asisten AI Daffa. Tanyakan soal proyek, skill, atau pengalamannya.");
+  function render(target,text,links){
+    target.textContent='';
+    var blocks=[], used={};
+    text.split(/\n+/).forEach(function(line){
+      line=line.trim(); if(!line)return;
+      var m=line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+      var b=el(m?'div':'p',m?'dk-item':''); inline(b,m?m[1]:line); target.appendChild(b);
+      blocks.push({node:b,item:!!m});
+    });
+    var hasItems=blocks.some(function(b){return b.item});
+    var rest=el('div','dk-links');
+    (links||[]).forEach(function(l){
+      if(!/^https:\/\//.test(l.url)||used[l.url])return; used[l.url]=1;
+      var a=el('a','',l.label+' ↗');a.href=l.url;a.target='_blank';a.rel='noopener';
+      var re=new RegExp(l.match,'i'), host=null;
+      blocks.forEach(function(b){if(!host&&(b.item||!hasItems)&&re.test(b.node.textContent))host=b.node;});
+      if(!host){rest.appendChild(a);return;}
+      var row=host.querySelector('.dk-links')||host.appendChild(el('div','dk-links'));
+      row.appendChild(a);
+    });
+    if(rest.childNodes.length)target.appendChild(rest);
+  }
+  function add(role,text){var d=el('div','dk-m '+(role==='user'?'dk-user':'dk-bot'),text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  add('assistant','Halo! Aku asisten AI-nya Daffa. Tanya soal proyek, skill, atau pengalamannya, ya.');
   $('dkFab').onclick=function(){box.classList.toggle('on');if(box.classList.contains('on'))input.focus();};
   $('dkClose').onclick=function(){box.classList.remove('on');};
   function ask(q){
     q=q.trim(); if(!q||busy)return; busy=true; input.value=''; $('dkChips').style.display='none';
     add('user',q); history.push({role:'user',content:q});
-    var wait=add('assistant','…');
+    var wait=add('assistant',''), dots=el('span','dk-dots');
+    dots.appendChild(el('i'));dots.appendChild(el('i'));dots.appendChild(el('i'));wait.appendChild(dots);
+    box.classList.add('dk-busy');
     fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-6)})})
       .then(function(r){return r.json().then(function(j){if(!r.ok)throw r.status;return j;});})
-      .then(function(j){wait.textContent=j.answer;addLinks(wait,j.links);history.push({role:'assistant',content:j.answer});})
+      .then(function(j){render(wait,j.answer,j.links);history.push({role:'assistant',content:j.answer});})
       .catch(function(e){history.pop();wait.textContent=e===429?'Terlalu banyak pertanyaan. Coba lagi beberapa menit lagi.':'Maaf, asisten sedang tidak bisa diakses. Silakan email daffakyanfaiza25@gmail.com.';})
-      .then(function(){busy=false;log.scrollTop=log.scrollHeight;});
+      .then(function(){busy=false;box.classList.remove('dk-busy');log.scrollTop=(wait.previousElementSibling||wait).offsetTop-10;});
   }
   $('dkForm').onsubmit=function(e){e.preventDefault();ask(input.value);};
   Array.prototype.forEach.call(document.querySelectorAll('#dkChips button'),function(b){b.onclick=function(){ask(b.textContent);};});
