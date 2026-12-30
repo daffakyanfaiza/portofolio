@@ -2952,7 +2952,7 @@ const CASES=[
 <script>
 /* ===== Tur singkat saat pertama kali berkunjung ===== */
 (function(){
-  var seen=false; try{seen=!!localStorage.getItem('dkTour');}catch(e){}
+  var seen=false; try{seen=!!sessionStorage.getItem('dkTour');}catch(e){}
   if(seen)return;
   var steps=[
     {t:'Halo, aku Broko!',d:'Robot brokoli keriting penjaga portofolio Daffa. Aku kasih tur singkat, ya.'},
@@ -2962,7 +2962,7 @@ const CASES=[
   ];
   var i=0,shield,spot,card;
   function mk(tag,id,text){var e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;return e;}
-  function done(){try{localStorage.setItem('dkTour','1');}catch(e){}[shield,spot,card].forEach(function(e){e.remove();});removeEventListener('resize',place);removeEventListener('keydown',key);}
+  function done(){try{sessionStorage.setItem('dkTour','1');}catch(e){}[shield,spot,card].forEach(function(e){e.remove();});removeEventListener('resize',place);removeEventListener('keydown',key);}
   function key(e){if(e.key==='Escape')done();}
   function place(){
     var st=steps[i], el=st.sel&&document.querySelector(st.sel), vw=document.documentElement.clientWidth, vh=innerHeight;
