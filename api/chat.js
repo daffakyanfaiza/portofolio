@@ -37,7 +37,13 @@ Rules:
 - Answer only what was asked. If the question is about one specific project, describe that project only and do not name or list any other project (a link button appears for every project you name). Mention others only if the visitor asks for more or for related work.
 - Do not write URLs; the website adds link buttons under each project you name.
 - When listing projects: one short intro sentence, then at most 5 items, each on one line as "- **Project name**: one short sentence". Keep project names recognisable (e.g. MyBCA, Bank XYZ, tumor, janin).
-- Be concise: at most about 120 words. Plain text, no markdown tables or headings. Use simple "-" lists when listing.`;
+- Papers are an exception to the one-line format. For each paper use exactly this layout, with the detail lines indented by two spaces:
+- **Full title exactly as in "Judul lengkap"**
+  Daffa's author position, where it was published or its current status, and the date if known
+  One sentence on what was studied and on what data
+  One sentence on the main result, with its number
+  Never shorten a paper title. Use the English title if one is given and the reply is in English; otherwise keep the original title. Do not write the DOI. If asked about published papers, list only those with "Status: terbit".
+- Be concise: at most about 120 words, or about 250 words when listing papers. Plain text, no markdown tables or headings. Use simple "-" lists when listing.`;
 
 // Bahasa jawaban ditentukan di sini, karena konteks berbahasa Indonesia membuat model sering ikut.
 const ID_WORDS = /\b(apa|apakah|yang|dan|atau|dia|daffa pernah|pernah|bisa|bikin|buat|proyek|projek|saja|aja|dong|gak|nggak|tidak|bagaimana|gimana|berapa|siapa|kapan|mana|dengan|untuk|tentang|ceritakan|jelaskan|punya|sudah|udah|kah|halo|pengalaman|kerja|keahlian|jasa|tolong)\b/i;
@@ -85,7 +91,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         model: 'openai/gpt-oss-120b',
         temperature: 0.3,
-        max_completion_tokens: 900,
+        max_completion_tokens: 1500,
         reasoning_effort: 'low',
         include_reasoning: false,
         messages: [{ role: 'system', content: `${SYSTEM}\n\nCONTEXT:\n${context}\n\nREPLY LANGUAGE: ${replyLanguage(msgs[msgs.length - 1].content)}` }, ...msgs]
